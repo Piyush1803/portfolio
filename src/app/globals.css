@@ -255,7 +255,7 @@
   }
 
   .hero-late {
-    animation: fade 320ms calc(1500ms + var(--i, 0) * 70ms) backwards;
+    animation: fade 1ms 1250ms steps(1) backwards;
   }
 
   .shell-charge {
@@ -398,20 +398,21 @@
   }
 }
 
+/* The status slides through its pill, which clips it. No fading, so the text
+   is never at half contrast. */
 @keyframes flip-out {
   from {
     opacity: 1;
   }
   to {
-    opacity: 0;
-    transform: translateY(-0.875rem);
+    opacity: 1;
+    transform: translateY(-2.5rem);
   }
 }
 
 @keyframes flip-in {
   from {
-    opacity: 0;
-    transform: translateY(0.875rem);
+    transform: translateY(2.5rem);
   }
 }
 
