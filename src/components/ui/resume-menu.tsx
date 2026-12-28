@@ -75,7 +75,7 @@ export function ResumeMenu({
             initial={{ opacity: 0, y: above ? 6 : -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: above ? 6 : -6 }}
-            className={`absolute left-0 z-30 w-72 max-w-[calc(100vw-2.5rem)] rounded-lg border border-line bg-raise p-1.5 ${above ? "bottom-full mb-2" : "top-full mt-2"}`}
+            className={`absolute left-0 z-30 w-72 max-w-[calc(100vw-2.5rem)] rounded-2xl border border-line bg-surface p-1.5 shadow-lg ${above ? "bottom-full mb-2" : "top-full mt-2"}`}
           >
             {resumes.map(({ label, href }, index) => (
               <li key={href}>
@@ -83,7 +83,7 @@ export function ResumeMenu({
                   href={href}
                   download
                   onClick={() => setOpen(false)}
-                  className="flex min-h-11 items-center justify-between rounded px-3 hover:bg-charge hover:text-on-charge"
+                  className="flex min-h-11 items-center justify-between rounded-xl px-3 transition-colors hover:bg-accent hover:text-accent-foreground"
                 >
                   {label}
                   {index === 0 && <span className="text-sm opacity-80">Default</span>}
