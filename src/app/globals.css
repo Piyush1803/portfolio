@@ -191,6 +191,117 @@
   }
 }
 
+/* The story under About: one line drawn through every chapter. Without the
+   pinned layout below, the chapters are a plain list with finished drawings. */
+.story {
+  margin-top: 5rem;
+}
+
+.story-chapter {
+  --d: 1;
+}
+
+.story-chapter + .story-chapter {
+  margin-top: 4rem;
+}
+
+.story-line,
+.story-branch,
+.story-guide,
+.story-ring {
+  fill: none;
+}
+
+.story-line,
+.story-branch {
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+}
+
+.story-line {
+  stroke: var(--accent);
+  stroke-dashoffset: calc(1 - var(--d));
+}
+
+.story-branch {
+  stroke: var(--muted);
+  stroke-dashoffset: calc(1 - clamp(0, (var(--d) - var(--at)) * 3, 1));
+}
+
+.story-guide {
+  stroke: var(--muted);
+  stroke-dasharray: 3 7;
+}
+
+.story-mark {
+  opacity: clamp(0, (var(--d) - var(--at)) * 6, 1);
+}
+
+.story-ring {
+  stroke: var(--foreground);
+  stroke-width: 2;
+}
+
+.story-node {
+  fill: var(--background);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.story-record {
+  --loose: calc(1 - clamp(0, (var(--d) - 0.35) * 1.8, 1));
+  fill: var(--foreground);
+  opacity: clamp(0, (var(--d) - 0.2) * 5, 1);
+  transform: translate(
+    calc(var(--x) * var(--loose) * 1px),
+    calc(var(--y) * var(--loose) * 1px)
+  );
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
+  .story {
+    height: calc(100svh + (var(--chapters) - 0.4) * 75svh);
+    margin-top: 0;
+  }
+
+  .story-stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    align-items: center;
+    overflow: clip;
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 1.5rem calc(100% - 1.5rem),
+      transparent
+    );
+  }
+
+  .story-chapters {
+    display: flex;
+    width: 100%;
+    transform: translate3d(calc(var(--pan, 0) * -100%), 0, 0);
+    will-change: transform;
+  }
+
+  .story-chapter {
+    flex: 0 0 100%;
+  }
+
+  .story-chapter + .story-chapter {
+    margin-top: 0;
+  }
+
+  .story-text {
+    opacity: var(--o, 1);
+  }
+}
+
 /* Prints as a clean one-column resume. */
 @media print {
   :root,

@@ -63,6 +63,16 @@ export type SkillGroup = { name: string; items: string[] };
 
 export type Resume = { label: string; file: string };
 
+export type StoryScene = "tangle" | "signal" | "network" | "records" | "merges";
+
+export type Chapter = {
+  date: string;
+  title: string;
+  text: string;
+  /** Which drawing goes with it. */
+  scene: StoryScene;
+};
+
 /** Turns whole sections on or off. */
 export const flags = {
   showStudio: true,
@@ -123,6 +133,40 @@ export const sections = {
 export const quickFacts: { label: string; value: string }[] = [
   { label: "Experience", value: "2 yrs" },
   { label: "Based in", value: "Delhi NCR" },
+];
+
+/** The scroll story under About, oldest first. */
+export const story: Chapter[] = [
+  {
+    date: "Aug 2021",
+    title: "It starts with a line",
+    text: "B.Tech in Computer Science at The NorthCap University, specializing in AI/ML.",
+    scene: "tangle",
+  },
+  {
+    date: "Aug 2024",
+    title: "Spotting what doesn’t belong",
+    text: "At NTRO, I built models that find anomalies in network-traffic logs with 87% accuracy.",
+    scene: "signal",
+  },
+  {
+    date: "Jan 2025",
+    title: "Getting systems to talk",
+    text: "At Stabor India, I built a WebSocket real-time layer, integrations with partner networks and a UPI QR payment flow.",
+    scene: "network",
+  },
+  {
+    date: "Aug 2026",
+    title: "Making order of millions",
+    text: "At V2 Retail, I moved 10M+ SQL records to Snowflake and built the data pipelines and reporting on top.",
+    scene: "records",
+  },
+  {
+    date: "Dec 2026",
+    title: "Sending fixes upstream",
+    text: "Open source fixes for Kestra, Temporal, Dexraflow and The Mobility House.",
+    scene: "merges",
+  },
 ];
 
 export const jobs: Job[] = [

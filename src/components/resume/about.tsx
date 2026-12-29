@@ -1,6 +1,7 @@
 import { certifications, education, profile, quickFacts, sections } from "@/content/profile";
 import { Reveal } from "./reveal";
 import { Section } from "./section";
+import { Story } from "./story";
 
 export function About() {
   return (
@@ -43,6 +44,8 @@ export function About() {
           ) : null}
         </div>
       </Reveal>
+
+      <Story />
     </Section>
   );
 }
