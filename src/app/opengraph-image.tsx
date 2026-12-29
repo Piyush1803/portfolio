@@ -58,7 +58,8 @@ export default async function Image() {
       <div
         style={{
           display: "flex",
-          justifyContent: "space-between",
+          flexDirection: "column",
+          gap: 10,
           borderTop: `2px solid ${color.line}`,
           paddingTop: 28,
           fontSize: 30,
