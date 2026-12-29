@@ -5,7 +5,6 @@ import { Experience } from "@/components/resume/experience";
 import { Intro } from "@/components/resume/intro";
 import { OpenSource } from "@/components/resume/open-source";
 import { Projects } from "@/components/resume/projects";
-import { ScrollProgress } from "@/components/resume/scroll-progress";
 import { Skills } from "@/components/resume/skills";
 import { Spotlight } from "@/components/resume/spotlight";
 import { profile } from "@/content/profile";
@@ -18,7 +17,6 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: personJsonLd }}
       />
-      <ScrollProgress />
       <Spotlight />
       <div className="relative mx-auto flex min-h-dvh max-w-6xl flex-col px-6 sm:px-10 lg:flex-row lg:gap-16 lg:px-12">
         <Intro />
