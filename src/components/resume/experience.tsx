@@ -1,4 +1,5 @@
 import { jobs, sections } from "@/content/profile";
+import { CountUp } from "./count-up";
 import { Reveal } from "./reveal";
 import { Section } from "./section";
 
@@ -40,7 +41,7 @@ export function Experience() {
                           <dt className="text-xs leading-relaxed text-muted">{metric.label}</dt>
                           <dd className="font-serif text-3xl leading-none text-foreground tabular-nums">
                             {metric.prefix}
-                            {metric.value}
+                            <CountUp value={metric.value} />
                             <span className="text-accent">{metric.suffix}</span>
                           </dd>
                         </div>

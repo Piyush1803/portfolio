@@ -4,6 +4,7 @@ import { isReady } from "@/content/links";
 import { sections, visibleProjects } from "@/content/profile";
 import { Reveal } from "./reveal";
 import { Section } from "./section";
+import { SpotlightCard } from "./spotlight-card";
 
 export function Projects() {
   return (
@@ -18,7 +19,7 @@ export function Projects() {
           return (
             <li key={project.slug}>
               <Reveal delay={Math.min(index, 2) * 0.05}>
-                <article className="rounded-3xl border border-line bg-surface p-6 transition-colors duration-500 ease-calm hover:border-accent/40 sm:p-8">
+                <SpotlightCard className="rounded-3xl border border-line bg-surface p-6 transition duration-500 ease-calm hover:-translate-y-1 hover:border-accent/40 sm:p-8">
                   <div className="flex items-center justify-between gap-4">
                     <p className="eyebrow">{project.kind}</p>
                     {project.badge ? (
@@ -88,7 +89,7 @@ export function Projects() {
                       <p className="text-sm text-muted italic">{project.repoNote}</p>
                     ) : null}
                   </div>
-                </article>
+                </SpotlightCard>
               </Reveal>
             </li>
           );

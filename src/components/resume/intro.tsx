@@ -4,7 +4,9 @@ import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/ui/icons";
 import { ResumeMenu } from "@/components/ui/resume-menu";
 import { profile } from "@/content/profile";
 import { availableResumes } from "@/lib/resumes";
+import { LocalTime } from "./local-time";
 import { Nav } from "./nav";
+import { RotatingWords } from "./rotating-words";
 
 export function Intro() {
   const [first, ...rest] = profile.name.split(" ");
@@ -35,6 +37,16 @@ export function Intro() {
         </p>
 
         <p
+          className="rise mt-5 font-serif text-2xl leading-snug text-foreground"
+          style={{ "--i": 2 } as React.CSSProperties}
+        >
+          Building{" "}
+          <RotatingWords
+            words={["REST APIs", "data pipelines", "AI agents", "real-time systems", "payment flows"]}
+          />
+        </p>
+
+        <p
           className="rise mt-4 max-w-sm leading-relaxed text-pretty text-muted"
           style={{ "--i": 3 } as React.CSSProperties}
         >
@@ -46,10 +58,9 @@ export function Intro() {
         </div>
       </div>
 
-      <div
-        className="rise no-print flex flex-wrap items-center gap-3"
-        style={{ "--i": 5 } as React.CSSProperties}
-      >
+      <div className="rise flex flex-col gap-5" style={{ "--i": 5 } as React.CSSProperties}>
+      <LocalTime />
+      <div className="no-print flex flex-wrap items-center gap-3">
         {availableResumes.length > 0 ? (
           <ResumeMenu resumes={availableResumes} className="button-primary" />
         ) : (
@@ -75,6 +86,7 @@ export function Intro() {
           </ExternalLink>
           <ThemeToggle />
         </div>
+      </div>
       </div>
     </header>
   );
