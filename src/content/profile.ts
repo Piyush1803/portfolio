@@ -81,7 +81,9 @@ export const profile = {
   experienceShort: "2 yrs",
   availability: "Immediate joiner",
   summary:
-    "Software engineer with 2 years building production REST APIs, real-time systems and web apps with Node.js / NestJS, Python, Java / Spring Boot and React, on PostgreSQL, MongoDB and Snowflake. Ships Generative AI features (Gemini, LLMs, RAG, MCP) and EV-charging integrations (OCPP / OCPI 2.2.1).",
+    "Software engineer with 2 years building production REST APIs, real-time systems and web apps with Node.js / NestJS, Python, Java / Spring Boot and React, on PostgreSQL, MongoDB and Snowflake. I ship Generative AI features (Gemini, LLMs, RAG, MCP) and the integrations and payment flows that connect products to the outside world.",
+  intro:
+    "I build the quiet parts of software that have to keep working: APIs, data pipelines and AI features that hold up in production.",
 } as const;
 
 /** Section headings and the short line under each one. */
@@ -92,7 +94,7 @@ export const sections = {
   },
   experience: {
     title: "Experience",
-    intro: "Two years across retail data, EV charging and secure government systems.",
+    intro: "Two years across retail data, platform engineering and secure government systems.",
   },
   skills: {
     title: "Skills",
@@ -100,7 +102,7 @@ export const sections = {
   },
   projects: {
     title: "Projects",
-    intro: "Open a card for what it does and how it is built.",
+    intro: "Things I designed, built and shipped end to end.",
   },
   openSource: {
     title: "Open source",
@@ -115,8 +117,8 @@ export const sections = {
     intro: "",
   },
   contact: {
-    title: "Session complete",
-    intro: "Send me an email, or find me on LinkedIn and GitHub.",
+    title: "Let's build something",
+    intro: "I'm an immediate joiner and open to remote roles. The fastest way to reach me is email.",
   },
 } as const;
 
@@ -147,7 +149,6 @@ export const jobs: Job[] = [
   },
   {
     company: "Stabor India (TOBOR)",
-    context: "EV charging",
     role: "Software Engineer",
     start: "Jan 2025",
     end: "Aug 2026",
@@ -157,8 +158,8 @@ export const jobs: Job[] = [
       { value: 30, prefix: "~", suffix: "%", label: "less manual QA" },
     ],
     points: [
-      "Engineered REST APIs (NestJS + PostgreSQL) and a WebSocket real-time layer for the EV-charging (CPMS) dashboard; SQL optimization improved dashboard response time by 30%+.",
-      "Built OCPI 2.2.1 and OCPP integrations (C#) with external EV charging networks, enabled smart charging, and built a UPI QR-based charging and payment flow.",
+      "Engineered REST APIs (NestJS + PostgreSQL) and a WebSocket real-time layer for the core operations dashboard; SQL optimization improved dashboard response time by 30%+.",
+      "Built protocol integrations (OCPI 2.2.1, OCPP in C#) with external partner networks and shipped a UPI QR-based payment flow.",
       "Built a Python + Azure ML forecasting service (30-day revenue and energy usage) with anomaly alerts via REST APIs; automated API testing cut manual QA by ~30%.",
     ],
   },
@@ -228,23 +229,16 @@ export const skillGroups: SkillGroup[] = [
     items: ["React", "React Native", "HTML5", "CSS3"],
   },
   {
-    name: "EV & Payments",
-    items: [
-      "OCPP (incl. 1.6J)",
-      "OCPI 2.2.1",
-      "CPMS / CSMS",
-      "Smart charging",
-      "UPI QR",
-      "Stripe",
-    ],
-  },
-  {
     name: "Data",
     items: ["PostgreSQL", "MySQL", "MongoDB", "Supabase", "Snowflake"],
   },
   {
     name: "Cloud & DevOps",
     items: ["AWS", "Azure", "Docker", "GitHub Actions", "Git"],
+  },
+  {
+    name: "Integrations",
+    items: ["Stripe", "UPI QR", "OCPP / OCPI", "Webhooks"],
   },
 ];
 
@@ -439,7 +433,7 @@ export const resumes: Resume[] = [
   { label: "Software Engineer", file: "Piyush_Dhanwal_Software_Engineer.pdf" },
   { label: "Backend", file: "Piyush_Dhanwal_Backend.pdf" },
   { label: "AI Engineer", file: "Piyush_Dhanwal_AI_Engineer.pdf" },
-  { label: "EV Tech / Payments", file: "Piyush_Dhanwal_EV_Tech.pdf" },
+  { label: "Integrations / Payments", file: "Piyush_Dhanwal_EV_Tech.pdf" },
 ];
 
 export const pullRequestUrl = (pr: PullRequest) =>

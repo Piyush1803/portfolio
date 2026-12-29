@@ -22,7 +22,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="grid size-11 place-items-center rounded hover:text-charge-ink"
+      className="grid size-11 place-items-center rounded-full text-muted transition-colors hover:text-accent"
     >
       <span className="sr-only">Switch between dark and light theme</span>
       <span className="in-data-[theme=light]:hidden">

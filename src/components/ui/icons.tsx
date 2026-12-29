@@ -77,15 +77,8 @@ export const LinkedInIcon = () => (
   </svg>
 );
 
-/** A "P" whose stem is a lightning bolt. Shared with the favicon. */
-export const markPaths = {
-  bolt: "M27 8 12 36h11l-5 20 21-28H27l8-20z",
-  bowl: "M35 8h5a13 13 0 0 1 0 26h-3l5-6.500a6.500 6.500 0 0 0-1.500-13H32z",
-};
-
-export const Mark = ({ size = 28 }: { size?: number }) => (
-  <svg viewBox="0 0 64 64" width={size} height={size} fill="currentColor" aria-hidden="true">
-    <path d={markPaths.bolt} />
-    <path d={markPaths.bowl} />
-  </svg>
+export const ArrowUpRightIcon = () => (
+  <Icon width="16" height="16">
+    <path d="M7 17 17 7M8 7h9v9" />
+  </Icon>
 );

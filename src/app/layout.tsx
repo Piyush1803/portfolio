@@ -1,23 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import { LogConsole } from "@/components/session/log-console";
+import { Geist, Newsreader } from "next/font/google";
 import { MotionProvider } from "@/components/session/motion-provider";
-import { Navbar } from "@/components/session/navbar";
-import { SmoothScroll } from "@/components/session/smooth-scroll";
 import { Announcer } from "@/components/ui/announcer";
 import { profile } from "@/content/profile";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" });
-const jetbrains = JetBrains_Mono({
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
-  preload: false,
+  variable: "--font-newsreader",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
 const title = `${profile.name} | ${profile.headline}`;
-const description = `${profile.jobTitle} in ${profile.location}. ${profile.experience} building REST APIs, real-time systems, GenAI features and EV-charging integrations. ${profile.availability}, open to remote.`;
+const description = `${profile.jobTitle} in ${profile.location}. ${profile.experience} building REST APIs, real-time systems, data pipelines and GenAI features. ${profile.availability}, open to remote.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -37,41 +35,33 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#181c1b",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#111816" },
+    { media: "(prefers-color-scheme: light)", color: "#eef1ec" },
+  ],
 };
 
-/** Applies the saved theme before the first paint and marks scripts as available. */
-const setup = `(()=>{const r=document.documentElement;r.classList.add("js");try{if(localStorage.getItem("theme")==="light")r.dataset.theme="light"}catch{}})()`;
+/** Applies the saved theme before the first paint. */
+const setup = `(()=>{try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch{}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${grotesk.variable} ${jetbrains.variable} antialiased`}
+      className={`${geist.variable} ${newsreader.variable} bg-background antialiased`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: setup }} />
-        {/* React sends the lower sections hidden and reveals them by script.
-            Tailwind hides [hidden] with !important in its base layer, and only
-            an earlier layer can override that. */}
-        <noscript>
-          <style>{`@layer theme { [hidden][id^="S:"] { display: block !important; } }`}</style>
-        </noscript>
       </head>
-      <body>
+      <body className="font-sans">
         <a
           href="#main"
-          className="button button-charge fixed top-2 left-2 z-70 -translate-y-20 focus:translate-y-0"
+          className="button button-primary fixed top-3 left-3 z-50 -translate-y-24 focus:translate-y-0"
         >
           Skip to content
         </a>
-        <MotionProvider>
-          <Navbar />
-          {children}
-          <LogConsole />
-        </MotionProvider>
-        <SmoothScroll />
+        <MotionProvider>{children}</MotionProvider>
         <Announcer />
       </body>
     </html>
