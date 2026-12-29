@@ -39,10 +39,6 @@ export default async function Image() {
         borderBottom: `12px solid ${color.accent}`,
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26, color: color.muted }}>
-        <div style={{ width: 14, height: 14, borderRadius: 999, background: color.accent }} />
-        {profile.availability} · {profile.openTo}
-      </div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         <span style={{ fontSize: 150, fontWeight: 700, letterSpacing: -6, lineHeight: 0.95 }}>
           {first}

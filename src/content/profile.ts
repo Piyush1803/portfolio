@@ -73,13 +73,11 @@ export const profile = {
   headline: "Software Engineer · Backend, Full Stack & GenAI",
   jobTitle: "Software Engineer",
   location: "Delhi NCR, India",
-  openTo: "Open to remote",
   email: "piyushdhanwal2003@gmail.com",
   linkedin: "https://www.linkedin.com/in/piyush-dhanwal-78ab67245",
   github: "https://github.com/Piyush1803",
   experience: "2 years",
   experienceShort: "2 yrs",
-  availability: "Immediate joiner",
   summary:
     "Software engineer with 2 years building production REST APIs, real-time systems and web apps with Node.js / NestJS, Python, Java / Spring Boot and React, on PostgreSQL, MongoDB and Snowflake. I ship Generative AI features (Gemini, LLMs, RAG, MCP) and the integrations and payment flows that connect products to the outside world.",
   intro:
@@ -118,15 +116,13 @@ export const sections = {
   },
   contact: {
     title: "Let's build something",
-    intro: "I'm an immediate joiner and open to remote roles. The fastest way to reach me is email.",
+    intro: "The fastest way to reach me is email.",
   },
 } as const;
 
 export const quickFacts: { label: string; value: string }[] = [
   { label: "Experience", value: "2 yrs" },
-  { label: "Notice", value: "Immediate joiner" },
   { label: "Based in", value: "Delhi NCR" },
-  { label: "Remote", value: "Open to remote" },
 ];
 
 export const jobs: Job[] = [

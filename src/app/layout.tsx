@@ -15,7 +15,7 @@ const newsreader = Newsreader({
 });
 
 const title = `${profile.name} | ${profile.headline}`;
-const description = `${profile.jobTitle} in ${profile.location}. ${profile.experience} building REST APIs, real-time systems, data pipelines and GenAI features. ${profile.availability}, open to remote.`;
+const description = `${profile.jobTitle} in ${profile.location}. ${profile.experience} building REST APIs, real-time systems, data pipelines and GenAI features.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

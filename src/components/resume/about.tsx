@@ -10,7 +10,7 @@ export function About() {
       </Reveal>
 
       <Reveal delay={0.1}>
-        <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
           {quickFacts.map(({ label, value }) => (
             <div key={label} className="flex flex-col-reverse gap-1 bg-background p-5">
               <dt className="eyebrow">{label}</dt>

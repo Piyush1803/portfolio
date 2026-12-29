@@ -14,16 +14,8 @@ export function Intro() {
   return (
     <header className="flex flex-col justify-between gap-12 pt-16 pb-20 lg:sticky lg:top-0 lg:h-dvh lg:w-[44%] lg:py-24">
       <div>
-        <p className="rise eyebrow flex items-center gap-3" style={{ "--i": 0 } as React.CSSProperties}>
-          <span className="relative flex size-2" aria-hidden="true">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
-            <span className="relative inline-flex size-2 rounded-full bg-accent" />
-          </span>
-          {profile.availability} &middot; {profile.openTo}
-        </p>
-
         <h1
-          className="rise mt-8 font-serif text-6xl leading-[0.95] font-normal tracking-tight text-balance sm:text-7xl"
+          className="rise font-serif text-6xl leading-[0.95] font-normal tracking-tight text-balance sm:text-7xl"
           style={{ "--i": 1 } as React.CSSProperties}
         >
           {first} <em className="text-accent italic">{rest.join(" ")}</em>
