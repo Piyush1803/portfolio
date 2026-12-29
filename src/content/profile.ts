@@ -183,7 +183,7 @@ export const education = {
   grade: "GPA 7.83 / 10",
 };
 
-export const certifications: string[] = ["AWS Certified Cloud Practitioner"];
+export const certifications: string[] = ["AWS Certified Cloud Foundation"];
 
 export const skillGroups: SkillGroup[] = [
   {
